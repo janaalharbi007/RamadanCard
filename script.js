@@ -23,25 +23,32 @@ nameForm.addEventListener("submit", function(e){
   page2.classList.add("active");
 });
 
-// حفظ الصورة مع الاسم باستخدام Canvas
-saveBtn.addEventListener("click", function(){
-  canvas.width = img.width;
-  canvas.height = img.height;
-  const ctx = canvas.getContext("2d");
 
-  // رسم الصورة
-  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+saveBtn.addEventListener("click", function () {
+  const original = new Image();
+  original.src = img.src;
 
-  // إضافة الاسم على الصورة
-  ctx.font = "12px Arial";
-ctx.fillStyle = "#046c50";
-ctx.textAlign = "center";
-ctx.textBaseline = "middle";
-ctx.fillText(employeeName.textContent, 140, 345); // نفس top من CSS
+  original.onload = function () {
+    canvas.width = original.naturalWidth;
+    canvas.height = original.naturalHeight;
 
-  // إنشاء رابط التحميل
-  const link = document.createElement("a");
-  link.download = "ramadan_with_name.png";
-  link.href = canvas.toDataURL();
-  link.click();
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(original, 0, 0);
+
+    ctx.font = "70px Arial";
+    ctx.fillStyle = "#046c50";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const x = (140 * canvas.width) / img.width;
+    const y = (345 * canvas.height) / img.height;
+
+    ctx.fillText(employeeName.textContent, x, y);
+
+    const link = document.createElement("a");
+    link.download = "ramadan_HD.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
 });
+
